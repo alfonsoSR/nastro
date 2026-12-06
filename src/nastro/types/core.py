@@ -72,7 +72,7 @@ def is_vector(value: Any) -> TypeIs[Vector]:
 
 
 Array = npt.NDArray[Any] | Sequence[int | float]
-T = TypeVar("T", Floating, Vector)
+# T = TypeVar("T", Floating, FloatingVector)
 
 
 def is_array(x: Any) -> TypeGuard[Array]:
