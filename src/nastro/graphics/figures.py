@@ -9,14 +9,14 @@ from matplotlib.figure import SubFigure, Figure as mplFigure
 from matplotlib.axes import Axes
 from mpl_toolkits.mplot3d import Axes3D
 from matplotlib import ticker
-from ..types import Scalar, Array
+from ..types import Real, Array
 from .settings import PlotSetup
 from .core import BaseFigure, Artist, Canvas
 
 PlotType = TypeVar("PlotType", bound="BaseFigure")
 FigureLike: TypeAlias = SubFigure | mplFigure
 AxesLike: TypeAlias = Axes | Axes3D
-Plotable: TypeAlias = Scalar | Array | Sequence[Scalar]
+Plotable: TypeAlias = Real | Array | Sequence[Real]
 
 
 class SingleAxis(BaseFigure):
@@ -197,9 +197,9 @@ class Plot3D(BaseFigure):
 
     def line(
         self,
-        x: Array | Scalar,
-        y: Optional[Array | Scalar] = None,
-        z: Optional[Array | Scalar] = None,
+        x: Array | Real,
+        y: Optional[Array | Real] = None,
+        z: Optional[Array | Real] = None,
         fmt: str = "-",
         width: Optional[float] = None,
         markersize: Optional[float] = None,

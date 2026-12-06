@@ -1,10 +1,10 @@
-from ..types import Vector, Double
+from ..types import Vector, Floating
 
 
-class RadarObservation[T: (Double, Vector)]:
+class RadarObservation[T: (Floating, Vector)]:
 
     def __init__(
-        self, epoch: T, range: Double, azimuth: Double, elevation: Double
+        self, epoch: T, range: Floating, azimuth: Floating, elevation: Floating
     ) -> None:
         self.epoch = epoch
         self.range = range

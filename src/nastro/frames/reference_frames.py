@@ -1,6 +1,6 @@
 from typing import TypeVar, Generic
 import numpy as np
-from ..types.core import Vector, Double
+from ..types.core import Vector, Floating
 from ..constants import miliarcsec
 
 Frame = TypeVar("Frame", bound="ReferenceFrame")

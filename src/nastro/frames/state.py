@@ -1,11 +1,11 @@
 from ..types.state import GenericState
-from ..types.core import Vector, Double
+from ..types.core import Vector, Floating
 from .reference_frames import Frame, ICRF
 import numpy as np
 from typing import Self
 
 
-class CartesianPosition[T: (Double, Vector)](GenericState):
+class CartesianPosition[T: (Floating, Vector)](GenericState):
     """Three dimensional position vector in cartesian coordinates
 
     Components might be floating point numbers (single vector) or numpy arrays
@@ -13,18 +13,20 @@ class CartesianPosition[T: (Double, Vector)](GenericState):
 
     Parameters
     ----------
-    x, y, z : Double | Vector
+    x, y, z : Floating | Vector
         Components of the position vector
     frame : Frame, optional
         Reference frame in which the position vector is defined
 
     Attributes
     ----------
-    mag : Double | Vector
+    mag : Floating | Vector
         Magnitude of the position vector
     """
 
-    def __init__(self, x: T, y: T, z: T, *__args, frame: type[Frame] = ICRF) -> None:
+    def __init__(
+        self, x: T, y: T, z: T, *__args, frame: type[Frame] = ICRF
+    ) -> None:
 
         null = 0.0 * x
         super().__init__(x, y, z, null, null, null)
@@ -89,7 +91,7 @@ class CartesianPosition[T: (Double, Vector)](GenericState):
         )
 
 
-class CartesianVelocity[T: (Double, Vector)](GenericState):
+class CartesianVelocity[T: (Floating, Vector)](GenericState):
     """Three dimensional velocity vector in cartesian coordinates
 
     Components might be floating point numbers (single vector) or numpy arrays
@@ -97,14 +99,14 @@ class CartesianVelocity[T: (Double, Vector)](GenericState):
 
     Parameters
     ----------
-    dx, dy, dz : Double | Vector
+    dx, dy, dz : Floating | Vector
         Components of the velocity vector
     frame : Frame, optional
         Reference frame in which the velocity vector is defined
 
     Attributes
     ----------
-    mag : Double | Vector
+    mag : Floating | Vector
         Magnitude of the velocity vector
     """
 
@@ -145,7 +147,7 @@ class CartesianVelocity[T: (Double, Vector)](GenericState):
         )
 
 
-class SphericalPosition[T: (Double, Vector)](GenericState):
+class SphericalPosition[T: (Floating, Vector)](GenericState):
     """Three dimensional position vector in spherical coordinates
 
     Components might be floating point numbers (single vector) or numpy arrays
@@ -190,7 +192,8 @@ class SphericalPosition[T: (Double, Vector)](GenericState):
             Position vector in cartesian coordinates
         """
         return CartesianPosition(
-            *self.frame.to_cartesian(self.q1, self.q2, self.q3), frame=self.frame
+            *self.frame.to_cartesian(self.q1, self.q2, self.q3),
+            frame=self.frame,
         )
 
     def __getattr__(self, name: str) -> T:

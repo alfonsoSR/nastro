@@ -146,8 +146,8 @@ def test_vectors_and_magnitudes(_type, _input, _properties) -> None:
     assert np.allclose(getattr(state, mag2), np.linalg.norm(_input[3:], axis=0))
     if len(_input.shape) == 1:
         assert state.scalar
-        assert nt.is_double(getattr(state, mag1))
-        assert nt.is_double(getattr(state, mag2))
+        assert nt.is_floating(getattr(state, mag1))
+        assert nt.is_floating(getattr(state, mag2))
         assert getattr(state, vec1).shape == (3,)
         assert getattr(state, vec2).shape == (3,)
     else:

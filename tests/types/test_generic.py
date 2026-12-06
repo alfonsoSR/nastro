@@ -6,7 +6,7 @@ from pathlib import Path
 
 def test_generic_properties() -> None:
 
-    # Scalar input
+    # Real input
     scalar_input = np.random.normal(size=(6,))
     scalar_state = nt.GenericState(*scalar_input)
     with pytest.raises(AttributeError):

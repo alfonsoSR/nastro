@@ -1,12 +1,12 @@
 import numpy as np
 from typing import Self, Any, Iterator
 from pathlib import Path
-from .core import Double, Vector, Scalar, is_double, is_vector, is_scalar
+from .core import Floating, Vector, Real, is_floating, is_vector, is_real
 import traceback
 from ..constants import halfpi, pi, twopi
 
 
-class GenericState[U: (Double, Vector)]:
+class GenericState[U: (Floating, Vector)]:
     """Base class for state vectors
 
     Implements operations and basic functionality that is common to all types
@@ -27,7 +27,7 @@ class GenericState[U: (Double, Vector)]:
         "q5": "q5",
         "q6": "q6",
     }
-    angles: dict[str, tuple[Double, Double]] = {}
+    angles: dict[str, tuple[Floating, Floating]] = {}
 
     def __init__(
         self,
@@ -41,7 +41,7 @@ class GenericState[U: (Double, Vector)]:
         wrap: bool = False,
     ) -> None:
 
-        if is_double(q1):
+        if is_floating(q1):
             _input = np.array([q1, q2, q3, q4, q5, q6], dtype=np.float64)[
                 :, None
             ]
@@ -114,7 +114,7 @@ class GenericState[U: (Double, Vector)]:
 
     @staticmethod
     def __wrap_angle(
-        angle: U, limits: tuple[Double, Double] = (0.0, twopi)
+        angle: U, limits: tuple[Floating, Floating] = (0.0, twopi)
     ) -> U:
         """Wrap angle to limits"""
 
@@ -183,9 +183,9 @@ class GenericState[U: (Double, Vector)]:
             out += f"{key}: {getattr(self, key)}\n"
         return out
 
-    def __add__(self, other: Self | Scalar) -> Self:
+    def __add__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray + other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray + other.asarray))
@@ -194,9 +194,9 @@ class GenericState[U: (Double, Vector)]:
                 "Failed to perform addition! Check documentation for supported types."
             )
 
-    def __sub__(self, other: Self | Scalar) -> Self:
+    def __sub__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray - other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray - other.asarray))
@@ -206,9 +206,9 @@ class GenericState[U: (Double, Vector)]:
                 "Check documentation for supported types."
             )
 
-    def __mul__(self, other: Self | Scalar) -> Self:
+    def __mul__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray * other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray * other.asarray))
@@ -218,9 +218,9 @@ class GenericState[U: (Double, Vector)]:
                 "Check documentation for supported types."
             )
 
-    def __truediv__(self, other: Self | Scalar) -> Self:
+    def __truediv__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray / other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray / other.asarray))
@@ -237,10 +237,10 @@ class GenericState[U: (Double, Vector)]:
 
         return np.allclose(self.asarray, other.asarray, atol=1e-15, rtol=0.0)
 
-    def append(self, other: Self | Scalar | Vector) -> None:
+    def append(self, other: Self | Real | Vector) -> None:
         """Add state vector to time series"""
 
-        if is_scalar(other):
+        if is_real(other):
             values = np.ones((6, 1)) * other
         elif is_vector(other):
             if other.shape[0] != 6:
@@ -317,7 +317,7 @@ class GenericState[U: (Double, Vector)]:
     @classmethod
     def from_tudat(
         cls,
-        state_history: dict[Double, list[Double]],
+        state_history: dict[Floating, list[Floating]],
         limits: tuple[int, int] = (0, 6),
     ) -> Self:
         """Generate state vector from Tudat state history
@@ -337,7 +337,7 @@ class GenericState[U: (Double, Vector)]:
         )
 
 
-class CartesianState[U: (Double, Vector)](GenericState[U]):
+class CartesianState[U: (Floating, Vector)](GenericState[U]):
     """Cartesian state vector
 
     Single state or a time series of states of a body in a three-dimensional
@@ -403,7 +403,7 @@ class CartesianState[U: (Double, Vector)](GenericState[U]):
             )
         return self.v_vec / self.v_mag
 
-    def to_keplerian(self, mu: Double) -> "KeplerianState":
+    def to_keplerian(self, mu: Floating) -> "KeplerianState":
         """Conversion to keplerian state vector
 
         Algorithm: Practical astrodynamics slides
@@ -465,7 +465,7 @@ class CartesianState[U: (Double, Vector)](GenericState[U]):
         )
 
 
-class CartesianStateDerivative[U: (Double, Vector)](GenericState[U]):
+class CartesianStateDerivative[U: (Floating, Vector)](GenericState[U]):
     """Derivative of cartesian state
 
     Derivative of a single state of a time series of states of a body in a
@@ -532,7 +532,7 @@ class CartesianStateDerivative[U: (Double, Vector)](GenericState[U]):
             )
         return self.a_vec / self.a_mag
 
-    def times_dt(self, dt: Double) -> CartesianState:
+    def times_dt(self, dt: Floating) -> CartesianState:
         """Change in cartesian state over interval dt
 
         Returns the change of a cartesian state with this object as derivative
@@ -572,7 +572,7 @@ class CartesianStateDerivative[U: (Double, Vector)](GenericState[U]):
         return None
 
 
-class KeplerianState[U: (Double, Vector)](GenericState[U]):
+class KeplerianState[U: (Floating, Vector)](GenericState[U]):
     """Keplerian state vector
 
     Single state of a time series of states of a body in a three-dimensional
@@ -655,7 +655,7 @@ class KeplerianState[U: (Double, Vector)](GenericState[U]):
         out: Any = 2.0 * np.pi * np.sqrt(self.a**3)
         return out
 
-    def __sub__(self, other: Self | Scalar) -> Self:
+    def __sub__(self, other: Self | Real) -> Self:
         print(
             "WARNING: Keplerian state subtraction is not properly tested\n"
             "It might produce unexpected results"
@@ -682,7 +682,7 @@ class KeplerianState[U: (Double, Vector)](GenericState[U]):
 
         return type(self)(da, de, di, draan, daop, dta, wrap=False)
 
-    def to_cartesian(self, mu: Double) -> "CartesianState":
+    def to_cartesian(self, mu: Floating) -> "CartesianState":
         """Conversion to cartesian state vector
 
         Algorithm: Practical astrodynamics slides
@@ -733,7 +733,7 @@ class KeplerianState[U: (Double, Vector)](GenericState[U]):
         return CartesianState(x, y, z, dx, dy, dz)
 
 
-class KeplerianStateDerivative[U: (Double, Vector)](GenericState[U]):
+class KeplerianStateDerivative[U: (Floating, Vector)](GenericState[U]):
     """Derivative of keplerian state
 
     Derivative of a single state of a time series of states of a body in a
@@ -762,7 +762,7 @@ class KeplerianStateDerivative[U: (Double, Vector)](GenericState[U]):
         super().__init__(da, de, di, draan, daop, dta)
         return None
 
-    def times_dt(self, dt: Double) -> KeplerianState:
+    def times_dt(self, dt: Floating) -> KeplerianState:
         """Change in keplerian state over interval dt
 
         Returns the change of a keplerian state with this object as derivative
@@ -777,7 +777,7 @@ class KeplerianStateDerivative[U: (Double, Vector)](GenericState[U]):
         return KeplerianState(*(self.asarray * dt))
 
 
-class SphericalState[U: (Double, Vector)](GenericState):
+class SphericalState[U: (Floating, Vector)](GenericState):
 
     def __init__(
         self,
@@ -813,14 +813,14 @@ class SphericalState[U: (Double, Vector)](GenericState):
             "Conversion from spherical to cartesian state is not implemented yet."
         )
 
-    def to_keplerian(self, mu: Double) -> "KeplerianState":
+    def to_keplerian(self, mu: Floating) -> "KeplerianState":
         """Conversion from spherical to keplerian state"""
         raise NotImplementedError(
             "Conversion from spherical to keplerian state is not implemented yet."
         )
 
 
-class CartesianPosition[U: (Double, Vector)](GenericState[U]):
+class CartesianPosition[U: (Floating, Vector)](GenericState[U]):
     """Three dimensional position vector in cartesian coordinates
 
     Components might be floating point numbers (single vector) or numpy arrays
@@ -862,7 +862,7 @@ class CartesianPosition[U: (Double, Vector)](GenericState[U]):
         return self.r_vec / self.r_mag
 
 
-class CartesianVelocity[U: (Double, Vector)](GenericState[U]):
+class CartesianVelocity[U: (Floating, Vector)](GenericState[U]):
     """Three dimensional velocity vector in cartesian coordinates
 
     Components might be floating point numbers (single vector) or numpy arrays
@@ -885,13 +885,13 @@ class CartesianVelocity[U: (Double, Vector)](GenericState[U]):
         return np.array([self.q4, self.q5, self.q6], dtype=np.float64)
 
 
-class SphericalPosition[U: (Double, Vector)](GenericState[U]):
+class SphericalPosition[U: (Floating, Vector)](GenericState[U]):
 
     def __init__(self) -> None:
         raise NotImplementedError("SphericalPosition is not implemented yet.")
 
 
-# class _CartesianState[U: (Double, Vector)](GenericState):
+# class _CartesianState[U: (Floating, Vector)](GenericState):
 #     """Cartesian state vector
 
 #     Single state or a time series of states of a body in a three-dimensional
@@ -963,7 +963,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #             f"dz: {self.dz}"
 #         )
 
-#     def as_keplerian(self, mu: Double) -> "KeplerianState":
+#     def as_keplerian(self, mu: Floating) -> "KeplerianState":
 #         """Conversion to keplerian state vector
 
 #         Algorithm: Practical astrodynamics slides
@@ -1013,7 +1013,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         return KeplerianState(a, e, inc, raan, aop, ta, deg=False)
 
 
-# class _CartesianStateDerivative[U: (Double, Vector)](GenericState):
+# class _CartesianStateDerivative[U: (Floating, Vector)](GenericState):
 #     """Derivative of cartesian state
 
 #     Derivative of a single state of a time series of states of a body in a
@@ -1073,7 +1073,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #     def dv_mag(self) -> U:
 #         return np.linalg.norm(self.v_vec, axis=0)
 
-#     def times_dt(self, dt: Double) -> CartesianState:
+#     def times_dt(self, dt: Floating) -> CartesianState:
 #         """Change in cartesian state over interval dt
 
 #         Returns the change of a cartesian state with this object as derivative
@@ -1125,7 +1125,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         )
 
 
-# class _KeplerianState[U: (Double, Vector)](GenericState):
+# class _KeplerianState[U: (Floating, Vector)](GenericState):
 #     """Keplerian state vector
 
 #     Single state of a time series of states of a body in a three-dimensional
@@ -1238,12 +1238,12 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         out: Any = self.E - self.e * np.sin(self.E)
 #         return out
 
-#     def period(self, mu: Double) -> U:
+#     def period(self, mu: Floating) -> U:
 #         """Orbital period"""
 #         out: Any = 2.0 * np.pi * np.sqrt(self.a * self.a * self.a / mu)
 #         return out
 
-#     def __sub__(self, other: Self | Double | int) -> Self:
+#     def __sub__(self, other: Self | Floating | int) -> Self:
 #         print(
 #             "WARNING: Keplerian state subtraction is not properly tested\n"
 #             "It might produce unexpected results"
@@ -1273,7 +1273,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #             f"TA: {self.ta}"
 #         )
 
-#     def as_cartesian(self, mu: Double) -> "CartesianState":
+#     def as_cartesian(self, mu: Floating) -> "CartesianState":
 #         """Conversion to cartesian state vector
 
 #         Algorithm: Practical astrodynamics slides
@@ -1324,7 +1324,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         return CartesianState(x, y, z, dx, dy, dz)
 
 
-# class _KeplerianStateDerivative[U: (Double, Vector)](GenericState):
+# class _KeplerianStateDerivative[U: (Floating, Vector)](GenericState):
 #     """Derivative of keplerian state
 
 #     Derivative of a single state of a time series of states of a body in a
@@ -1392,7 +1392,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #     def dta(self) -> U:
 #         return self.q6[0] if self.scalar else self.q6
 
-#     def times_dt(self, dt: Double) -> KeplerianState:
+#     def times_dt(self, dt: Floating) -> KeplerianState:
 #         """Change in keplerian state over interval dt
 
 #         Returns the change of a keplerian state with this object as derivative
@@ -1429,7 +1429,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 # # Convencience interfaces
 
 
-# class _CartesianPosition[U: (Double, Vector)](GenericState):
+# class _CartesianPosition[U: (Floating, Vector)](GenericState):
 #     """Three dimensional position vector in cartesian coordinates
 
 #     Components might be floating point numbers (single vector) or numpy arrays
@@ -1442,7 +1442,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 
 #     def __init__(self, x: U, y: U, z: U) -> None:
 
-#         if isinstance(x, Double):
+#         if isinstance(x, Floating):
 #             null = 0.0
 #         else:
 #             null = np.zeros_like(x)
@@ -1479,7 +1479,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         )
 
 
-# class _CartesianVelocity[U: (Double, Vector)](GenericState):
+# class _CartesianVelocity[U: (Floating, Vector)](GenericState):
 #     """Three dimensional velocity vector in cartesian coordinates
 
 #     Components might be floating point numbers (single vector) or numpy arrays
@@ -1492,7 +1492,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 
 #     def __init__(self, dx: U, dy: U, dz: U) -> None:
 
-#         if isinstance(dx, Double):
+#         if isinstance(dx, Floating):
 #             null = 0.0
 #         else:
 #             null = np.zeros_like(dx)
@@ -1529,7 +1529,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         )
 
 
-# class _SphericalPosition[U: (Double, Vector)](GenericState):
+# class _SphericalPosition[U: (Floating, Vector)](GenericState):
 #     """Three dimensional position vector in spherical coordinates
 
 #     Components might be floating point numbers (single vector) or numpy arrays
@@ -1551,7 +1551,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         self, r: U, theta: U, phi: U, deg: bool = False, wrap: bool = False
 #     ) -> None:
 
-#         if isinstance(r, Double):
+#         if isinstance(r, Floating):
 #             null = 0.0
 #         else:
 #             null = np.zeros_like(r)
@@ -1590,7 +1590,7 @@ class SphericalPosition[U: (Double, Vector)](GenericState[U]):
 #         out: Any = np.rad2deg(self.phi)
 #         return out
 
-#     def height(self, reference: Double) -> U:
+#     def height(self, reference: Floating) -> U:
 #         return self.r - reference
 
 #     def asarray(self) -> Vector:

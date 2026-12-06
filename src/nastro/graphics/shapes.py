@@ -1,5 +1,5 @@
 from matplotlib import patches as mpatches
-from ..types import Vector, is_vector, Double
+from ..types import Vector, is_vector, Floating
 import numpy as np
 
 

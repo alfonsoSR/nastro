@@ -8,7 +8,7 @@ class Force:
         raise NotImplementedError
 
     def __call__(
-        self, t: nt.Double, s: nt.CartesianState, fr: nt.Double = 0.0
+        self, t: nt.Floating, s: nt.CartesianState, fr: nt.Floating = 0.0
     ) -> nt.CartesianStateDerivative:
         raise NotImplementedError
 
@@ -23,7 +23,7 @@ class ForceModel:
         return None
 
     def __call__(
-        self, t: nt.Double, s: nt.CartesianState, fr: nt.Double = 0.0
+        self, t: nt.Floating, s: nt.CartesianState, fr: nt.Floating = 0.0
     ) -> nt.CartesianStateDerivative:
 
         ds = self.forces[0](t, s, fr)
