@@ -5,15 +5,15 @@ import numpy as np
 def test_isinstance() -> None:
 
     # Real
-    assert nt.is_scalar(1)
-    assert nt.is_scalar(1.0)
-    assert nt.is_scalar(np.int32(1))
-    assert nt.is_scalar(np.int64(1))
-    assert nt.is_scalar(np.float64(1.0))
-    assert nt.is_scalar(np.float128(1.0))
-    assert not nt.is_scalar(np.array([1.0]))
-    assert not nt.is_scalar(np.array([1]))
-    assert not nt.is_scalar([1.0])
+    assert nt.is_real(1)
+    assert nt.is_real(1.0)
+    assert nt.is_real(np.int32(1))
+    assert nt.is_real(np.int64(1))
+    assert nt.is_real(np.float64(1.0))
+    assert nt.is_real(np.float128(1.0))
+    assert not nt.is_real(np.array([1.0]))
+    assert not nt.is_real(np.array([1]))
+    assert not nt.is_real([1.0])
 
     # Floating
     assert not nt.is_double(1)

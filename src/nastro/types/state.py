@@ -1,7 +1,7 @@
 import numpy as np
 from typing import Self, Any, Iterator
 from pathlib import Path
-from .core import Floating, Vector, Real, is_double, is_vector, is_scalar
+from .core import Floating, Vector, Real, is_double, is_vector, is_real
 import traceback
 from ..constants import halfpi, pi, twopi
 
@@ -185,7 +185,7 @@ class GenericState[U: (Floating, Vector)]:
 
     def __add__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray + other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray + other.asarray))
@@ -196,7 +196,7 @@ class GenericState[U: (Floating, Vector)]:
 
     def __sub__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray - other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray - other.asarray))
@@ -208,7 +208,7 @@ class GenericState[U: (Floating, Vector)]:
 
     def __mul__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray * other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray * other.asarray))
@@ -220,7 +220,7 @@ class GenericState[U: (Floating, Vector)]:
 
     def __truediv__(self, other: Self | Real) -> Self:
 
-        if is_scalar(other):
+        if is_real(other):
             return type(self)(*(self.asarray / other))
         elif isinstance(other, self.__class__):
             return type(self)(*(self.asarray / other.asarray))
@@ -240,7 +240,7 @@ class GenericState[U: (Floating, Vector)]:
     def append(self, other: Self | Real | Vector) -> None:
         """Add state vector to time series"""
 
-        if is_scalar(other):
+        if is_real(other):
             values = np.ones((6, 1)) * other
         elif is_vector(other):
             if other.shape[0] != 6:

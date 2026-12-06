@@ -9,7 +9,7 @@ Array = npt.NDArray[Any] | Sequence[int | float]
 T = TypeVar("T", Floating, Vector)
 
 
-def is_scalar(x: Any) -> TypeGuard[Floating]:
+def is_real(x: Any) -> TypeGuard[Floating]:
     return (
         isinstance(x, int) or isinstance(x, float) or isinstance(x, np.number)
     )
@@ -24,6 +24,6 @@ def is_vector(x: Any) -> TypeGuard[Vector]:
 
 
 def is_array(x: Any) -> TypeGuard[Array]:
-    return (isinstance(x, np.ndarray) or isinstance(x, Sequence)) and is_scalar(
+    return (isinstance(x, np.ndarray) or isinstance(x, Sequence)) and is_real(
         x[0]
     )
