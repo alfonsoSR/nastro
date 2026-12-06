@@ -1,11 +1,13 @@
-from ..types import KeplerianState, Vector, time_to_mean_anomaly, Double
+from ..types import KeplerianState, Vector, time_to_mean_anomaly, Floating
 from ..types.conversion import eccentric_to_true_anomaly
 import numpy as np
 from .enrke import enrke
 from ..constants import twopi
 
 
-def keplerian_orbit(s0: KeplerianState, epochs: Vector, mu: Double) -> KeplerianState:
+def keplerian_orbit(
+    s0: KeplerianState, epochs: Vector, mu: Floating
+) -> KeplerianState:
 
     if not s0.scalar:
         raise ValueError("Initial state must be scalar")

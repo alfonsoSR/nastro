@@ -1,9 +1,11 @@
-from .core import Vector, Double
+from .core import Vector, Floating
 from typing import Any
 import numpy as np
 
 
-def time_to_mean_anomaly[T](time: T, a: Double, mu: Double, M0: Double = 0.0) -> T:
+def time_to_mean_anomaly[T](
+    time: T, a: Floating, mu: Floating, M0: Floating = 0.0
+) -> T:
     """Mean anomaly from time past periapsis.
 
     :param time: Time since periapsis [s]
@@ -14,7 +16,7 @@ def time_to_mean_anomaly[T](time: T, a: Double, mu: Double, M0: Double = 0.0) ->
     return M0 + time * np.sqrt(mu / (a * a * a))
 
 
-def true_to_eccentric_anomaly[T: (Double, Vector)](ta: T, e: T) -> T:
+def true_to_eccentric_anomaly[T: (Floating, Vector)](ta: T, e: T) -> T:
     """Eccentric anomaly from true anomaly and eccentricity
 
     :param theta: True anomaly [rad]
@@ -26,7 +28,7 @@ def true_to_eccentric_anomaly[T: (Double, Vector)](ta: T, e: T) -> T:
     return out
 
 
-def eccentric_to_true_anomaly[T: (Double, Vector)](E: T, e: T) -> T:
+def eccentric_to_true_anomaly[T: (Floating, Vector)](E: T, e: T) -> T:
     """True anomaly from eccentric anomaly and eccentricity
 
     :param E: Eccentric anomaly [rad]
@@ -38,7 +40,7 @@ def eccentric_to_true_anomaly[T: (Double, Vector)](E: T, e: T) -> T:
     return out
 
 
-def eccentric_to_mean_anomaly[T: (Double, Vector)](E: T, e: T) -> T:
+def eccentric_to_mean_anomaly[T: (Floating, Vector)](E: T, e: T) -> T:
     """Mean anomaly from eccentric anomaly and eccentricity
 
     :param E: Eccentric anomaly [rad]

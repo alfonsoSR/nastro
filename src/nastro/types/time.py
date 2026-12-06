@@ -44,7 +44,7 @@ LEAP_SECONDS = {
 GNSS_REFERENCE_MJD = 44244.0
 
 
-class JulianDay[T: (nt.Double, nt.Vector)]:
+class JulianDay[T: (nt.Floating, nt.Vector)]:
     """Julian day
 
     .. warning:: You might pass the integral and fractional parts of the Julian day as a single number, but this will result in a loss of precision due to floating point arithmetic.
@@ -66,14 +66,22 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
         # Get type
         if nt.is_double(jd_int):
             if jd_frac is not None and not nt.is_double(jd_frac):
-                raise ValueError("Failed to initialize JulianDay: Invalid input")
+                raise ValueError(
+                    "Failed to initialize JulianDay: Invalid input"
+                )
             self.scalar = True
         elif isinstance(jd_int, np.ndarray):
-            if isinstance(jd_frac, np.ndarray) and jd_frac.dtype == np.dtype("O"):
-                raise ValueError("Failed to initialize JulianDay: Invalid input")
+            if isinstance(jd_frac, np.ndarray) and jd_frac.dtype == np.dtype(
+                "O"
+            ):
+                raise ValueError(
+                    "Failed to initialize JulianDay: Invalid input"
+                )
             self.scalar = False
         else:
-            raise ValueError("Failed to initialize JulianDay: Invalid input type")
+            raise ValueError(
+                "Failed to initialize JulianDay: Invalid input type"
+            )
 
         # Generate array containers
         q1: Any = np.array([jd_int], dtype=np.float64).ravel()
@@ -83,7 +91,9 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
             q2: Any = np.array([jd_frac], dtype=np.float64).ravel()
 
         if q1.size != q2.size:
-            raise ValueError("Integral and fractional parts must have the same size")
+            raise ValueError(
+                "Integral and fractional parts must have the same size"
+            )
 
         # Add reference epoch if necessary
         if ref is not None:
@@ -216,14 +226,18 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
             return JulianDay(self.day - dI, self.time - dF)
         elif isinstance(other, np.ndarray) and other.dtype != np.dtype("O"):
             if other.size != self.size:
-                raise ValueError("Failed to perform subtraction: Sizes do not match")
+                raise ValueError(
+                    "Failed to perform subtraction: Sizes do not match"
+                )
             dI, dF = np.divmod(other, 1.0)
             day: Any = self.day - dI
             time: Any = self.time - dF
             return JulianDay(day, time)
         elif isinstance(other, self.__class__):
             if self.size != other.size:
-                raise ValueError("Failed to perform subtraction: Sizes do not match")
+                raise ValueError(
+                    "Failed to perform subtraction: Sizes do not match"
+                )
 
             delta_day = self.day - other.day
             delta_time = self.time - other.time
@@ -238,7 +252,9 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
             return JulianDay(self.day + dI, self.time + dF)
         elif isinstance(other, np.ndarray) and other.dtype != np.dtype("O"):
             if other.size != self.size:
-                raise ValueError("Failed to perform addition: Sizes do not match")
+                raise ValueError(
+                    "Failed to perform addition: Sizes do not match"
+                )
             dI, dF = np.divmod(other, 1.0)
             day: Any = self.day + dI
             time: Any = self.time + dF
@@ -258,7 +274,7 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
         same_time = np.allclose(self.time, other.time, atol=1e-15, rtol=0.0)
         return same_day and same_time
 
-    def split(self, gap: nt.Double) -> tuple[Sequence[int], Sequence[Self]]:
+    def split(self, gap: nt.Floating) -> tuple[Sequence[int], Sequence[Self]]:
         """Split time series of Julian dates into intervals
 
         :param gap: Maximum gap between consecutive epochs in the same interval
@@ -375,14 +391,18 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
                 elif data.shape[0] == 2 or data.shape[0] == 8:
                     return cls(data[0], data[1], ref=ref)
                 else:
-                    raise ValueError("Failed to load Julian date: Invalid data format")
+                    raise ValueError(
+                        "Failed to load Julian date: Invalid data format"
+                    )
             case _:
-                raise ValueError("Failed to load Julian date: Invalid file extension")
+                raise ValueError(
+                    "Failed to load Julian date: Invalid file extension"
+                )
 
     @classmethod
     def from_tudat(
         cls,
-        state_history: dict[nt.Double, list[nt.Double]],
+        state_history: dict[nt.Floating, list[nt.Floating]],
         ref: Literal["J2000", "MJD"] | None = None,
         unit: Literal["s", "d"] = "d",
     ) -> Self:
@@ -394,10 +414,10 @@ class JulianDay[T: (nt.Double, nt.Vector)]:
         return cls(data, ref=ref)
 
 
-class DeltaJD[T: (nt.Double, nt.Vector)]:
+class DeltaJD[T: (nt.Floating, nt.Vector)]:
     """Difference between two Julian days
 
-    NOTE: You are not supposed to instantiate DeltaJD. You can subtract Double or
+    NOTE: You are not supposed to instantiate DeltaJD. You can subtract Floating or
     Vector types directly from a JulianDay object.
 
     :param dI: Integral part of the difference
@@ -409,20 +429,28 @@ class DeltaJD[T: (nt.Double, nt.Vector)]:
         # Get typea
         if nt.is_double(dI):
             if dF is not None and not nt.is_double(dF):
-                raise ValueError("Failed to initialize JulianDay: Invalid input")
+                raise ValueError(
+                    "Failed to initialize JulianDay: Invalid input"
+                )
             self.scalar = True
         elif isinstance(dI, np.ndarray):
             if not isinstance(dF, np.ndarray) or dF.dtype == np.dtype("O"):
-                raise ValueError("Failed to initialize JulianDay: Invalid input")
+                raise ValueError(
+                    "Failed to initialize JulianDay: Invalid input"
+                )
             self.scalar = False
         else:
-            raise ValueError("Failed to initialize JulianDay: Invalid input type")
+            raise ValueError(
+                "Failed to initialize JulianDay: Invalid input type"
+            )
 
         q1: Any = np.array([dI], dtype=np.float64).ravel()
         q2: Any = np.array([dF], dtype=np.float64).ravel()
 
         if q1.size != q2.size:
-            raise ValueError("Integral and fractional parts must have the same size")
+            raise ValueError(
+                "Integral and fractional parts must have the same size"
+            )
 
         self.q1, self.q2 = self.__split(q1, q2)
 
@@ -459,7 +487,14 @@ class CalendarDate(datetime):
     """Base class for calendar date types"""
 
     def as_list(self) -> list[int]:
-        return [self.year, self.month, self.day, self.hour, self.minute, self.second]
+        return [
+            self.year,
+            self.month,
+            self.day,
+            self.hour,
+            self.minute,
+            self.second,
+        ]
 
     def as_jd(self, ref: Literal["J2000", "MJD"] | None = None) -> "JulianDay":
         """Conversion to Julian date and time
@@ -482,13 +517,13 @@ class CalendarDate(datetime):
         return self.as_jd().__getattribute__(name)
 
 
-# class JulianDate[T: (Double, Vector)]:
+# class JulianDate[T: (Floating, Vector)]:
 #     """Julian date and time"""
 
 #     def __init__(self, jd: T, fr: T | None = None) -> None:
 
 #         self.scalar = False
-#         if isinstance(jd, Double):
+#         if isinstance(jd, Floating):
 #             self.scalar = True
 
 #         self.q1: Any = np.array([jd], dtype=np.float64).ravel()
@@ -583,7 +618,7 @@ class CalendarDate(datetime):
 #         second = np.round(rem * 60)
 #         micro_second = np.trunc((rem * 60 - second) * 1e6)
 
-#         if isinstance(self.day, Double):
+#         if isinstance(self.day, Floating):
 #             return Date(
 #                 int(year),
 #                 int(month),
@@ -610,7 +645,7 @@ class CalendarDate(datetime):
 #         else:
 #             raise TypeError("Unexpected type for Julian date")
 
-#     def split(self, gap: Double) -> tuple[list[int], list["JulianDate"]]:
+#     def split(self, gap: Floating) -> tuple[list[int], list["JulianDate"]]:
 #         """Split time series of Julian dates into intervals
 
 #         :param gap: Maximum gap between consecutive epochs

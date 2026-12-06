@@ -1,4 +1,4 @@
-from ..types import Double, Vector
+from ..types import Floating, Vector
 from typing import Any, TypeVar
 from ..catalog import Earth
 import numpy as np
@@ -11,7 +11,7 @@ from ..constants import miliarcsec
 Frame = TypeVar("Frame", bound="ReferenceFrame")
 
 
-class ReferenceFrame[T: (Double, Vector)]:
+class ReferenceFrame[T: (Floating, Vector)]:
     """Base class for reference frames"""
 
     variables = {
@@ -42,7 +42,9 @@ class ReferenceFrame[T: (Double, Vector)]:
         return _q1, _q2, _q3
 
     @classmethod
-    def transform(cls, q1: T, q2: T, q3: T, frame: type[Frame]) -> tuple[T, T, T]:
+    def transform(
+        cls, q1: T, q2: T, q3: T, frame: type[Frame]
+    ) -> tuple[T, T, T]:
         """Transform cartesian vector to a different reference frame"""
 
         try:
@@ -65,7 +67,7 @@ class ReferenceFrame[T: (Double, Vector)]:
         )
 
 
-class ICRF[T: (Double, Vector)](ReferenceFrame):
+class ICRF[T: (Floating, Vector)](ReferenceFrame):
     """International Celestial Reference Frame"""
 
     dalpha0 = -14.6 * miliarcsec
@@ -103,7 +105,7 @@ class ICRF[T: (Double, Vector)](ReferenceFrame):
         return q1, q2, q3
 
 
-class J2000[T: (Double, Vector)](ReferenceFrame):
+class J2000[T: (Floating, Vector)](ReferenceFrame):
     """Mean Equator and Equinox of J2000"""
 
     @classmethod
@@ -117,7 +119,7 @@ class J2000[T: (Double, Vector)](ReferenceFrame):
         return q1, q2, q3
 
 
-class ITRF[T: (Double, Vector)](ReferenceFrame):
+class ITRF[T: (Floating, Vector)](ReferenceFrame):
     """International Terrestrial Reference Frame"""
 
     variables = {
@@ -176,7 +178,7 @@ class ITRF[T: (Double, Vector)](ReferenceFrame):
         return sph_q1, sph_q2, sph_q3
 
 
-# class ReferenceFrame[T: (Double, Vector)]:
+# class ReferenceFrame[T: (Floating, Vector)]:
 #     """Base class for reference frames"""
 
 #     variables = {"r": "q1", "theta": "q2", "phi": "q3"}
@@ -228,7 +230,7 @@ class ITRF[T: (Double, Vector)](ReferenceFrame):
 #         raise NotImplementedError
 
 
-# class ICRF[T: (Double, Vector)](ReferenceFrame):
+# class ICRF[T: (Floating, Vector)](ReferenceFrame):
 #     """International Celestial Reference Frame
 
 #     Inertial reference frame with origin at the barycenter of the solar system
@@ -283,7 +285,7 @@ class ITRF[T: (Double, Vector)](ReferenceFrame):
 #         return out[0], out[1], out[2]
 
 
-# class J2000[T: (Double, Vector)](ReferenceFrame):
+# class J2000[T: (Floating, Vector)](ReferenceFrame):
 #     """Mean Equator and Equinox of J2000
 
 #     Former standard reference frame for celestial coordinates, related to the
@@ -306,7 +308,7 @@ class ITRF[T: (Double, Vector)](ReferenceFrame):
 #         return out[0], out[1], out[2]
 
 
-# class GCRF[T: (Double, Vector)](ReferenceFrame):
+# class GCRF[T: (Floating, Vector)](ReferenceFrame):
 #     """Geocentric Celestial Reference Frame
 
 #     Geocentric version of ICRF
@@ -315,7 +317,7 @@ class ITRF[T: (Double, Vector)](ReferenceFrame):
 #     variables = {"r": "q1", "alpha": "q2", "delta": "q3"}
 
 
-# class ITRF[T: (Double, Vector)](ReferenceFrame):
+# class ITRF[T: (Floating, Vector)](ReferenceFrame):
 #     """International Terrestrial Reference Frame"""
 
 #     variables = {"h": "q1", "lat": "q2", "lon": "q3"}

@@ -7,15 +7,15 @@ import math
 
 @pytest.mark.parametrize(
     "input, output",
-    [  # Ideal cases [Double]
+    [  # Ideal cases [Floating]
         ((2451545.5, 0.0), (2451545.5, 0.0)),
         ((2451545.5, None), (2451545.5, 0.0)),
         ((2451545.5, 0.5), (2451545.5, 0.5)),
-        # Just integral [Double]
+        # Just integral [Floating]
         ((2451545.76, None), (2451545.5, 0.26)),
         ((2451545.0, None), (2451544.5, 0.5)),
         ((2451545.2, None), (2451544.5, 0.7)),
-        # Fractional part [Double]
+        # Fractional part [Floating]
         ((2451545.5, 1.5), (2451546.5, 0.5)),
         ((2451545.5, 2.7), (2451547.5, 0.7)),
         ((2451545.5, 3.2), (2451548.5, 0.2)),
@@ -75,8 +75,12 @@ def test_splitter(input, output) -> None:
         for idx, val in enumerate(input[0]):
             if (val + 0.5) % 1 != 0:
                 atol[idx] = float(f"1e-{15 - int(np.log10(val))}")
-            if not np.isclose(jd.time[idx], output[1][idx], atol=atol[idx], rtol=0.0):
-                raise AssertionError(f"Error: {jd.time[idx] - output[1][idx]:.16e}")
+            if not np.isclose(
+                jd.time[idx], output[1][idx], atol=atol[idx], rtol=0.0
+            ):
+                raise AssertionError(
+                    f"Error: {jd.time[idx] - output[1][idx]:.16e}"
+                )
     else:
         atol = 1e-15
         if (input[0] + 0.5) % 1 != 0:
@@ -104,9 +108,21 @@ def test_splitter(input, output) -> None:
                 np.array([0.7, 0.4, 0.9]),
             ),
         ),
-        (JulianDay(2451545.5, 0.7), JulianDay(2451545.5, 0.7), DeltaJD(0.0, 0.0)),
-        (JulianDay(2451545.5, 0.7), JulianDay(2451544.5, 0.4), DeltaJD(1.0, 0.3)),
-        (JulianDay(2451545.5, 0.7), JulianDay(2451545.5, 0.9), DeltaJD(0.0, -0.2)),
+        (
+            JulianDay(2451545.5, 0.7),
+            JulianDay(2451545.5, 0.7),
+            DeltaJD(0.0, 0.0),
+        ),
+        (
+            JulianDay(2451545.5, 0.7),
+            JulianDay(2451544.5, 0.4),
+            DeltaJD(1.0, 0.3),
+        ),
+        (
+            JulianDay(2451545.5, 0.7),
+            JulianDay(2451545.5, 0.9),
+            DeltaJD(0.0, -0.2),
+        ),
     ],
 )
 def test_subtraction(ref, input, output) -> None:
@@ -202,7 +218,9 @@ def test_leap_seconds() -> None:
         assert epoch.leap_seconds == expected
 
     # Test list of values
-    epochs = JulianDay(np.array([41400.0, 47200.0, 54900.0]), ref="MJD").leap_seconds
+    epochs = JulianDay(
+        np.array([41400.0, 47200.0, 54900.0]), ref="MJD"
+    ).leap_seconds
     assert isinstance(epochs, np.ndarray)
     for val, expected in zip(epochs, [10, 24, 34]):
         assert val == expected

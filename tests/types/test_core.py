@@ -15,7 +15,7 @@ def test_isinstance() -> None:
     assert not nt.is_scalar(np.array([1]))
     assert not nt.is_scalar([1.0])
 
-    # Double
+    # Floating
     assert not nt.is_double(1)
     assert nt.is_double(1.0)
     assert not nt.is_double(np.int32(1))

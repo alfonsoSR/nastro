@@ -13,17 +13,17 @@ class SimplePropagator:
 
         return None
 
-    def fun(self, t: nt.Double, s: nt.Vector) -> nt.Vector:
+    def fun(self, t: nt.Floating, s: nt.Vector) -> nt.Vector:
         return self.model(t, nt.CartesianState(*s)).asarray.ravel()
 
     def propagate_scipy(
         self,
-        t0: nt.Double,
-        tend: nt.Double,
+        t0: nt.Floating,
+        tend: nt.Floating,
         s0: nt.CartesianState,
         solver: str = "RK45",
-        atol: nt.Double = 1e-10,
-        rtol: nt.Double = 1e-10,
+        atol: nt.Floating = 1e-10,
+        rtol: nt.Floating = 1e-10,
     ) -> tuple[nt.Vector, nt.CartesianState]:
 
         sol = solve_ivp(
@@ -43,10 +43,10 @@ class SimpleCartesianPropagator:
     def __init__(
         self,
         model: ForceModel,
-        t0: nt.Double,
+        t0: nt.Floating,
         s0: nt.CartesianState,
-        tend: nt.Double,
-        dt: nt.Double,
+        tend: nt.Floating,
+        dt: nt.Floating,
     ) -> None:
 
         self.model = model
@@ -64,11 +64,14 @@ class SimpleCartesianPropagator:
 
         return None
 
-    def fun(self, t: nt.Double, s: nt.Vector) -> nt.Vector:
+    def fun(self, t: nt.Floating, s: nt.Vector) -> nt.Vector:
         return self.model(t, nt.CartesianState(*s)).asarray.ravel()
 
     def scipy_propagate(
-        self, solver: str = "RK45", atol: nt.Double = 1e-12, rtol: nt.Double = 1e-12
+        self,
+        solver: str = "RK45",
+        atol: nt.Floating = 1e-12,
+        rtol: nt.Floating = 1e-12,
     ) -> tuple[nt.Vector, nt.CartesianState]:
 
         sol = solve_ivp(
@@ -129,18 +132,18 @@ class SimpleCartesianPropagator:
         raise NotImplementedError("Subclasses must implement this method")
 
 
-class CartesianPropagator[U: (nt.Double, nt.JulianDay)]:
+class CartesianPropagator[U: (nt.Floating, nt.JulianDay)]:
     """Base class for cartesian propagators
 
     Parameters
     -----------
     model : ForceModel
         Dynamical model representing the accelerations acting on the body
-    t0, tend : Double | JulianDay[Double]
+    t0, tend : Floating | JulianDay[Floating]
         Initial and final epochs
-    s0 : CartesianState[Double]
+    s0 : CartesianState[Floating]
         Initial state
-    dt : Double
+    dt : Floating
         Time step. Assumed to be in seconds if t0 and tend are Doubles and days
         if they are JulianDays
     """
@@ -149,9 +152,9 @@ class CartesianPropagator[U: (nt.Double, nt.JulianDay)]:
         self,
         model: ForceModel,
         t0: U,
-        s0: nt.CartesianState[nt.Double],
+        s0: nt.CartesianState[nt.Floating],
         tend: U,
-        dt: nt.Double,
+        dt: nt.Floating,
     ) -> None:
 
         self.model = model
@@ -200,7 +203,7 @@ class CartesianPropagator[U: (nt.Double, nt.JulianDay)]:
 
         return None
 
-    def _update_epoch(self) -> tuple[nt.Double, nt.Double]:
+    def _update_epoch(self) -> tuple[nt.Floating, nt.Floating]:
 
         new_fr = self.now_fr + self.h_fr
         int_part = np.trunc(new_fr)
@@ -209,7 +212,7 @@ class CartesianPropagator[U: (nt.Double, nt.JulianDay)]:
 
         return new_int, new_fr
 
-    def _get_steps(self) -> tuple[nt.Double, nt.Double]:
+    def _get_steps(self) -> tuple[nt.Floating, nt.Floating]:
 
         if self.is_day:
             return self.h_int * nc.day, self.h_fr * nc.day
@@ -246,7 +249,9 @@ class CartesianPropagator[U: (nt.Double, nt.JulianDay)]:
         time_int = np.array(out_time, dtype=np.float64)
         time_fr = np.array(out_time_fr, dtype=np.float64)
         time: Any = (
-            nt.JulianDay(time_int, time_fr) if self.is_day else time_int + time_fr
+            nt.JulianDay(time_int, time_fr)
+            if self.is_day
+            else time_int + time_fr
         )
 
         return time, out_sol

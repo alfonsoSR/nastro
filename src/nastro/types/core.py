@@ -3,19 +3,19 @@ import numpy.typing as npt
 from typing import Sequence, TypeVar, Any, TypeGuard
 
 Scalar = int | float | np.float64 | np.int_
-Double = float | np.float64
+type Floating = float | np.float64
 Vector = npt.NDArray[np.float64]
 Array = npt.NDArray[Any] | Sequence[int | float]
-T = TypeVar("T", Double, Vector)
+T = TypeVar("T", Floating, Vector)
 
 
-def is_scalar(x: Any) -> TypeGuard[Scalar]:
+def is_scalar(x: Any) -> TypeGuard[Floating]:
     return (
         isinstance(x, int) or isinstance(x, float) or isinstance(x, np.number)
     )
 
 
-def is_double(x: Any) -> TypeGuard[Double]:
+def is_double(x: Any) -> TypeGuard[Floating]:
     return isinstance(x, float)
 
 

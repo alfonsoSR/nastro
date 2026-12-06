@@ -1,10 +1,10 @@
-from ..types import Vector, Double, CartesianPosition
+from ..types import Vector, Floating, CartesianPosition
 
 
 class Limits:
 
-    min: Double
-    max: Double
+    min: Floating
+    max: Floating
 
 
 class Radar:
@@ -12,11 +12,11 @@ class Radar:
     def __init__(
         self,
         coordinates: CartesianPosition,
-        range_range: tuple[Double, Double],
-        elevation_range: tuple[Double, Double],
-        azimuth_range: tuple[Double, Double],
-        horizontal_FOV: tuple[Double, Double],
-        vertical_FOV: tuple[Double, Double],
+        range_range: tuple[Floating, Floating],
+        elevation_range: tuple[Floating, Floating],
+        azimuth_range: tuple[Floating, Floating],
+        horizontal_FOV: tuple[Floating, Floating],
+        vertical_FOV: tuple[Floating, Floating],
     ) -> None:
 
         self.coordinates = coordinates

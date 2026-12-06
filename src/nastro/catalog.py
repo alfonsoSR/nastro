@@ -29,7 +29,7 @@ Pluto                           Charon
 =============================== ================================================
 """
 
-from .types.core import Double
+from .types.core import Floating
 from . import constants as nc
 
 
@@ -46,29 +46,29 @@ class CelestialBody:
     ----------
     name : str
         Name of the celestial body
-    R : Double
+    R : Floating
         Mean radius [m]
-    Rp : Double
+    Rp : Floating
         Polar radius [m]
-    Re : Double
+    Re : Floating
         Equatorial radius [m]
-    rho : Double
+    rho : Floating
         Mean density [kg/m^3]
-    mu : Double
+    mu : Floating
         Gravitational parameter [m^3/s^2]
-    j2 : Double
+    j2 : Floating
         Second zonal harmonic
-    j3 : Double
+    j3 : Floating
         Third zonal harmonic
-    T : Double
+    T : Floating
         Orbital period [s]
-    a : Double
+    a : Floating
         Semi-major axis [m]
-    mass : Double
+    mass : Floating
         Mass [kg]
-    volume : Double
+    volume : Floating
         Volume [m^3]
-    inertia_factor : Double
+    inertia_factor : Floating
         Inertia factor (I/MR^2)
     """
 
@@ -90,15 +90,15 @@ class CelestialBody:
     def __init__(
         self,
         name: str,
-        R: Double | None = None,
-        Rp: Double | None = None,
-        Re: Double | None = None,
-        mu: Double | None = None,
-        j2: Double | None = None,
-        j3: Double | None = None,
-        T: Double | None = None,
-        a: Double | None = None,
-        inertia_factor: Double | None = None,
+        R: Floating | None = None,
+        Rp: Floating | None = None,
+        Re: Floating | None = None,
+        mu: Floating | None = None,
+        j2: Floating | None = None,
+        j3: Floating | None = None,
+        T: Floating | None = None,
+        a: Floating | None = None,
+        inertia_factor: Floating | None = None,
     ) -> None:
         self.name = name
         self.__R = R
@@ -119,13 +119,15 @@ class CelestialBody:
             else self.__mass / self.__volume
         )
 
-    def __getattr__(self, name: str) -> Double:
+    def __getattr__(self, name: str) -> Floating:
 
         if name in self._attributes:
 
             val = self.__getattribute__(f"_CelestialBody__{name}")
             if val is None:
-                raise AttributeError(f"{name} is not specified for '{self.name}'")
+                raise AttributeError(
+                    f"{name} is not specified for '{self.name}'"
+                )
             return val
 
         raise AttributeError(f"'{self.name}' has no attribute '{name}'")

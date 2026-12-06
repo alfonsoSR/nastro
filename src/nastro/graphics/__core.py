@@ -368,7 +368,7 @@ class Plot(BaseFigure):
 
     def add_boundary(
         self,
-        limits: nt.Array | nt.Double,
+        limits: nt.Array | nt.Floating,
         line: str | Literal["last"] | None = "last",
         follow: bool = False,
         color: str | None = None,
@@ -460,8 +460,8 @@ class Plot(BaseFigure):
 
     def add_limits(
         self,
-        low: nt.Double,
-        high: nt.Double,
+        low: nt.Floating
+        high: nt.Floating
         color: str | None = None,
         alpha: float = 0.1,
         label: str | None = None,
@@ -499,8 +499,8 @@ class Plot(BaseFigure):
 
     def add_vertical_boundary(
         self,
-        low: nt.Double,
-        high: nt.Double,
+        low: nt.Floating
+        high: nt.Floating
         color: str | None = None,
         alpha: float = 0.1,
         label: str | None = None,
