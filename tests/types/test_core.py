@@ -16,15 +16,15 @@ def test_isinstance() -> None:
     assert not nt.is_real([1.0])
 
     # Floating
-    assert not nt.is_double(1)
-    assert nt.is_double(1.0)
-    assert not nt.is_double(np.int32(1))
-    assert not nt.is_double(np.int64(1))
-    assert nt.is_double(np.float64(1.0))
-    assert not nt.is_double(np.float128(1.0))
-    assert not nt.is_double(np.array([1.0]))
-    assert not nt.is_double(np.array([1]))
-    assert not nt.is_double([1.0])
+    assert not nt.is_floating(1)
+    assert nt.is_floating(1.0)
+    assert not nt.is_floating(np.int32(1))
+    assert not nt.is_floating(np.int64(1))
+    assert nt.is_floating(np.float64(1.0))
+    assert not nt.is_floating(np.float128(1.0))
+    assert not nt.is_floating(np.array([1.0]))
+    assert not nt.is_floating(np.array([1]))
+    assert not nt.is_floating([1.0])
 
     # Vector
     assert not nt.is_vector(1)

@@ -397,7 +397,7 @@ class Plot(BaseFigure):
 
         if line is None:
 
-            if nt.is_double(limits):
+            if nt.is_floating(limits):
                 raise ValueError(
                     "Failed to generate boundary. Missing information about x-axis"
                 )

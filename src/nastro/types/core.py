@@ -15,12 +15,12 @@ def is_real(x: Any) -> TypeGuard[Floating]:
     )
 
 
-def is_double(x: Any) -> TypeGuard[Floating]:
+def is_floating(x: Any) -> TypeGuard[Floating]:
     return isinstance(x, float)
 
 
 def is_vector(x: Any) -> TypeGuard[Vector]:
-    return isinstance(x, np.ndarray) and is_double(x[0])
+    return isinstance(x, np.ndarray) and is_floating(x[0])
 
 
 def is_array(x: Any) -> TypeGuard[Array]:

@@ -1,7 +1,7 @@
 import numpy as np
 from typing import Self, Any, Iterator
 from pathlib import Path
-from .core import Floating, Vector, Real, is_double, is_vector, is_real
+from .core import Floating, Vector, Real, is_floating, is_vector, is_real
 import traceback
 from ..constants import halfpi, pi, twopi
 
@@ -41,7 +41,7 @@ class GenericState[U: (Floating, Vector)]:
         wrap: bool = False,
     ) -> None:
 
-        if is_double(q1):
+        if is_floating(q1):
             _input = np.array([q1, q2, q3, q4, q5, q6], dtype=np.float64)[
                 :, None
             ]

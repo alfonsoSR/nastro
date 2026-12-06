@@ -8,7 +8,7 @@ Fundamental types
 Type           Type Guard         Description
 ===========  ==================  ====================================================
 ``Real``    ``is_real``          A single integer or floating point number.
-``Floating``  ``is_double``          A single floating point number.
+``Floating``  ``is_floating``          A single floating point number.
 ``Vector``    ``is_vector``          A 1D numpy array of floating point numbers.
 ``Array``     ``is_array``           A 1D numpy array or sequence of scalars.
 ===========  ==================  ====================================================
@@ -30,7 +30,7 @@ from .core import (
     Vector,
     Array,
     is_real,
-    is_double,
+    is_floating,
     is_vector,
     is_array,
 )
@@ -56,7 +56,7 @@ __all__ = [
     "Vector",
     "Array",
     "is_real",
-    "is_double",
+    "is_floating",
     "is_vector",
     "is_array",
     # State

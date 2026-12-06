@@ -64,8 +64,8 @@ class JulianDay[T: (nt.Floating, nt.Vector)]:
     ) -> None:
 
         # Get type
-        if nt.is_double(jd_int):
-            if jd_frac is not None and not nt.is_double(jd_frac):
+        if nt.is_floating(jd_int):
+            if jd_frac is not None and not nt.is_floating(jd_frac):
                 raise ValueError(
                     "Failed to initialize JulianDay: Invalid input"
                 )
@@ -221,7 +221,7 @@ class JulianDay[T: (nt.Floating, nt.Vector)]:
 
     def __sub__(self, other: object) -> Union["JulianDay[T]", "DeltaJD[T]"]:
 
-        if nt.is_double(other):
+        if nt.is_floating(other):
             dI, dF = np.divmod(other, 1.0)
             return JulianDay(self.day - dI, self.time - dF)
         elif isinstance(other, np.ndarray) and other.dtype != np.dtype("O"):
@@ -247,7 +247,7 @@ class JulianDay[T: (nt.Floating, nt.Vector)]:
 
     def __add__(self, other: object) -> "JulianDay[T]":
 
-        if nt.is_double(other):
+        if nt.is_floating(other):
             dI, dF = np.divmod(other, 1.0)
             return JulianDay(self.day + dI, self.time + dF)
         elif isinstance(other, np.ndarray) and other.dtype != np.dtype("O"):
@@ -316,7 +316,7 @@ class JulianDay[T: (nt.Floating, nt.Vector)]:
         second = np.trunc(rem * 60)
         micro_second = np.trunc((rem * 60 - second) * 1e6)
 
-        if nt.is_double(self.day):
+        if nt.is_floating(self.day):
             return CalendarDate(
                 int(year),
                 int(month),
@@ -427,8 +427,8 @@ class DeltaJD[T: (nt.Floating, nt.Vector)]:
     def __init__(self, dI: T, dF: T) -> None:
 
         # Get typea
-        if nt.is_double(dI):
-            if dF is not None and not nt.is_double(dF):
+        if nt.is_floating(dI):
+            if dF is not None and not nt.is_floating(dF):
                 raise ValueError(
                     "Failed to initialize JulianDay: Invalid input"
                 )

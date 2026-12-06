@@ -165,7 +165,7 @@ class CartesianPropagator[U: (nt.Floating, nt.JulianDay)]:
             self.now_int, self.now_fr = t0.day, t0.time
             self.tend_int, self.tend_fr = tend.day, tend.time
             dt /= nc.day
-        elif nt.is_double(t0) and nt.is_double(tend):
+        elif nt.is_floating(t0) and nt.is_floating(tend):
             self.is_day = False
             self.now_int, self.now_fr = t0, 0.0
             self.tend_int, self.tend_fr = tend, 0.0
