@@ -7,7 +7,7 @@ Fundamental types
 ===========  ==================  ====================================================
 Type           Type Guard         Description
 ===========  ==================  ====================================================
-``Scalar``    ``is_scalar``          A single integer or floating point number.
+``Real``    ``is_scalar``          A single integer or floating point number.
 ``Floating``  ``is_double``          A single floating point number.
 ``Vector``    ``is_vector``          A 1D numpy array of floating point numbers.
 ``Array``     ``is_array``           A 1D numpy array or sequence of scalars.
@@ -25,7 +25,7 @@ State representation
 """
 
 from .core import (
-    Scalar,
+    Real,
     Floating,
     Vector,
     Array,
@@ -51,7 +51,7 @@ from .conversion import time_to_mean_anomaly
 
 __all__ = [
     # Core
-    "Scalar",
+    "Real",
     "Floating",
     "Vector",
     "Array",

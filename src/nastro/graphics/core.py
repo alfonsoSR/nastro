@@ -21,14 +21,14 @@ from pathlib import Path
 from matplotlib import ticker
 from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
-from ..types import Scalar, Array
+from ..types import Real, Array
 from matplotlib.rcsetup import cycler
 from .settings import PlotSetup
 
 PlotType = TypeVar("PlotType", bound="BaseFigure")
 FigureLike: TypeAlias = SubFigure | mplFigure
 AxesLike: TypeAlias = Axes | Axes3D
-Plotable: TypeAlias = Scalar | Array | Sequence[Scalar]
+Plotable: TypeAlias = Real | Array | Sequence[Real]
 
 COLOR_CYCLER: Any = cycler(  # type: ignore
     color=[
@@ -479,9 +479,9 @@ class BaseFigure(Canvas):
 
     def line(
         self,
-        x: Array | Scalar,
-        y: Optional[Array | Scalar] = None,
-        z: Optional[Array | Scalar] = None,
+        x: Array | Real,
+        y: Optional[Array | Real] = None,
+        z: Optional[Array | Real] = None,
         fmt: str = "-",
         width: Optional[float] = None,
         markersize: Optional[float] = None,
@@ -513,8 +513,8 @@ class BaseFigure(Canvas):
 
     def limits(
         self,
-        min: Scalar,
-        max: Scalar,
+        min: Real,
+        max: Real,
         color: str | None = None,
         alpha: float = 0.1,
         label: str | None = None,
@@ -542,7 +542,7 @@ class BaseFigure(Canvas):
 
     def boundary(
         self,
-        error: Scalar | Array,
+        error: Real | Array,
         reference: str | Literal["last"] = "last",
         color: str | None = None,
         alpha: float = 0.1,
@@ -579,8 +579,8 @@ class BaseFigure(Canvas):
 
     def vlimits(
         self,
-        min: Scalar,
-        max: Scalar,
+        min: Real,
+        max: Real,
         color: str | None = None,
         alpha: float = 0.1,
         label: str | None = None,
@@ -610,7 +610,7 @@ class BaseFigure(Canvas):
         self,
         x: Array,
         y: Array,
-        error: Scalar | Array,
+        error: Real | Array,
         z: Optional[Array] = None,
         fmt="-",
         color: Optional[str] = None,

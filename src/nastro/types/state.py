@@ -1,7 +1,7 @@
 import numpy as np
 from typing import Self, Any, Iterator
 from pathlib import Path
-from .core import Floating, Vector, Scalar, is_double, is_vector, is_scalar
+from .core import Floating, Vector, Real, is_double, is_vector, is_scalar
 import traceback
 from ..constants import halfpi, pi, twopi
 
@@ -183,7 +183,7 @@ class GenericState[U: (Floating, Vector)]:
             out += f"{key}: {getattr(self, key)}\n"
         return out
 
-    def __add__(self, other: Self | Scalar) -> Self:
+    def __add__(self, other: Self | Real) -> Self:
 
         if is_scalar(other):
             return type(self)(*(self.asarray + other))
@@ -194,7 +194,7 @@ class GenericState[U: (Floating, Vector)]:
                 "Failed to perform addition! Check documentation for supported types."
             )
 
-    def __sub__(self, other: Self | Scalar) -> Self:
+    def __sub__(self, other: Self | Real) -> Self:
 
         if is_scalar(other):
             return type(self)(*(self.asarray - other))
@@ -206,7 +206,7 @@ class GenericState[U: (Floating, Vector)]:
                 "Check documentation for supported types."
             )
 
-    def __mul__(self, other: Self | Scalar) -> Self:
+    def __mul__(self, other: Self | Real) -> Self:
 
         if is_scalar(other):
             return type(self)(*(self.asarray * other))
@@ -218,7 +218,7 @@ class GenericState[U: (Floating, Vector)]:
                 "Check documentation for supported types."
             )
 
-    def __truediv__(self, other: Self | Scalar) -> Self:
+    def __truediv__(self, other: Self | Real) -> Self:
 
         if is_scalar(other):
             return type(self)(*(self.asarray / other))
@@ -237,7 +237,7 @@ class GenericState[U: (Floating, Vector)]:
 
         return np.allclose(self.asarray, other.asarray, atol=1e-15, rtol=0.0)
 
-    def append(self, other: Self | Scalar | Vector) -> None:
+    def append(self, other: Self | Real | Vector) -> None:
         """Add state vector to time series"""
 
         if is_scalar(other):
@@ -655,7 +655,7 @@ class KeplerianState[U: (Floating, Vector)](GenericState[U]):
         out: Any = 2.0 * np.pi * np.sqrt(self.a**3)
         return out
 
-    def __sub__(self, other: Self | Scalar) -> Self:
+    def __sub__(self, other: Self | Real) -> Self:
         print(
             "WARNING: Keplerian state subtraction is not properly tested\n"
             "It might produce unexpected results"

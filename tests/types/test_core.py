@@ -4,7 +4,7 @@ import numpy as np
 
 def test_isinstance() -> None:
 
-    # Scalar
+    # Real
     assert nt.is_scalar(1)
     assert nt.is_scalar(1.0)
     assert nt.is_scalar(np.int32(1))
